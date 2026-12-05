@@ -22,20 +22,20 @@ public final class FZIconButton extends FZButtonBase {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         if (background != null) {
-            background.get(isActive(), isHoveredOrFocused())
-                    .extractRenderState(graphics, getX(), getY(), getWidth(), getHeight(), mouseX, mouseY, a);
+            background.get(isActive(), isHighlighted())
+                    .extractRenderState(graphics, getX(), getY(), getWidth(), getHeight());
         }
         if (icon != null) {
             int x = (getX() + getWidth() / 2 - icon.width() / 2) + icon.margin().left() - icon.margin().right();
             int y = (getY() + getHeight() / 2 - icon.height() / 2) + icon.margin().top() - icon.margin().bottom();
             icon.elements()
-                    .get(isActive(), isHoveredOrFocused())
-                    .extractRenderState(graphics, x, y, icon.width(), icon.height(), mouseX, mouseY, a);
+                    .get(isActive(), isHighlighted())
+                    .extractRenderState(graphics, x, y, icon.width(), icon.height());
         }
 
-        extractOverlay(graphics, mouseX, mouseY, a);
+        extractOverlay(graphics);
     }
 
     private void applyProps(Props props) {

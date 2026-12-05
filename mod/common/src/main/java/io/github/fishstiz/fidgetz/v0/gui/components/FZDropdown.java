@@ -96,7 +96,7 @@ public final class FZDropdown extends Button.Plain implements FZComponent, FZCon
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         extractDefaultSprite(graphics);
 
         int left = getX();
@@ -114,8 +114,8 @@ public final class FZDropdown extends Button.Plain implements FZComponent, FZCon
             int iconY = (top + height / 2 - leftIcon.height() / 2) + leftIcon.margin().top() - leftIcon.margin().bottom();
 
             leftIcon.elements()
-                    .get(isActive(), isHoveredOrFocused())
-                    .extractRenderState(graphics, left, iconY, leftIcon.width(), leftIcon.height(), mouseX, mouseY, partialTick);
+                    .get(isActive(), isHighlighted())
+                    .extractRenderState(graphics, left, iconY, leftIcon.width(), leftIcon.height());
 
             left += leftIcon.width() + leftIcon.margin().right();
         }
@@ -131,7 +131,7 @@ public final class FZDropdown extends Button.Plain implements FZComponent, FZCon
         textRenderer.accept(symbolX, symbolY, getInteractSymbol());
 
         if (propsState.overlay != null) {
-            propsState.overlay.extractRenderState(graphics, left, top, width, height, mouseX, mouseY, partialTick);
+            propsState.overlay.extractRenderState(graphics, left, top, width, height);
         }
     }
 

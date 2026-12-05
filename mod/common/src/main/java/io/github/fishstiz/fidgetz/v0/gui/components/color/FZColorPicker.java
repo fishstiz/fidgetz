@@ -463,13 +463,13 @@ public final class FZColorPicker extends WrappedLayout<FZFlexLayout> {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        background.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight(), mouseX, mouseY, partialTick);
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        background.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight());
 
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractWidgetRenderState(graphics);
 
         if (propsState.overlay != null) {
-            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight(), mouseX, mouseY, partialTick);
+            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight());
         }
     }
 

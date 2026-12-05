@@ -7,6 +7,7 @@ import net.minecraft.client.gui.components.events.AbstractContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.screens.Screen;
 import org.jspecify.annotations.Nullable;
 
@@ -111,29 +112,30 @@ public abstract class FZContainer extends AbstractContainerEventHandler implemen
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         for (Renderable renderable : renderables()) {
-            renderable.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            renderable.extractRenderState(graphics);
         }
     }
 
-    @Override
-    public NarrationPriority narrationPriority() {
-        if (isFocused()) {
-            return NarrationPriority.FOCUSED;
-        }
+    private boolean isHovered() {
         for (GuiEventListener child : children()) {
             if (child instanceof AbstractWidget widget && widget.isHovered()) {
-                return NarrationPriority.HOVERED;
+                return true;
             }
         }
-        return NarrationPriority.NONE;
+        return false;
+    }
+
+    @Override
+    public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
+        return NarrationPriority.of(isFocused(), isHovered(), narrationTrigger);
     }
 
     @Override
     public void updateNarration(NarrationElementOutput output) {
         List<? extends NarratableEntry> narratables = narratables();
-        Screen.NarratableSearchResult result = Screen.findNarratableWidget(narratables, lastNarratable);
+        Screen.NarratableSearchResult result = Screen.findNarratableWidget(narratables, lastNarratable, output.narrationTrigger());
         if (result != null) {
             if (result.priority().isTerminal()) {
                 lastNarratable = result.entry();

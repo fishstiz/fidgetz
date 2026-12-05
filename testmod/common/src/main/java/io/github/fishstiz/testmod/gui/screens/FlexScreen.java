@@ -5,6 +5,7 @@ import io.github.fishstiz.fidgetz.v0.gui.components.*;
 import io.github.fishstiz.fidgetz.v0.gui.components.events.FZHoverableContainer;
 import io.github.fishstiz.fidgetz.v0.gui.layouts.FZComposedLayout;
 import io.github.fishstiz.fidgetz.v0.gui.layouts.FZFlexLayout;
+import io.github.fishstiz.fidgetz.v0.utils.GuiHooks;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -90,7 +91,7 @@ public class FlexScreen extends Screen implements FZDialogContainer, FZHoverable
                 .get()
                 .visitWidgets(collector::renderableWidget);
 
-        collector.flushTo(this::addWidget, this::addRenderableOnly);
+        collector.flushTo(this::addWidget, renderable -> GuiHooks.addRenderableOnly(this, renderable));
     }
 
     @Override
@@ -118,8 +119,8 @@ public class FlexScreen extends Screen implements FZDialogContainer, FZHoverable
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        fidgetz$updateHovered(mouseX, mouseY);
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        fidgetz$updateHovered(graphics.mouseX(), graphics.mouseY());
+        super.extractRenderState(graphics);
     }
 }

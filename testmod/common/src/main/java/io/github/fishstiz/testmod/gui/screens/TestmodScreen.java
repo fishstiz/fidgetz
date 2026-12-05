@@ -207,8 +207,8 @@ public class TestmodScreen extends Screen implements FZDialogContainer, FZContex
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        fidgetz$updateHovered(mouseX, mouseY);
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        fidgetz$updateHovered(graphics.mouseX(), graphics.mouseY());
+        super.extractRenderState(graphics);
     }
 }

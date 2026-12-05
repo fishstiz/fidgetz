@@ -117,13 +117,17 @@ public abstract class FZDialog extends FZContainer implements FZComponent, FZPop
 
     protected void extractDialogRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         for (Renderable renderable : renderables()) {
-            renderable.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            renderable.extractRenderState(graphics);
         }
     }
 
     @Override
-    public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public final void extractRenderState(GuiGraphicsExtractor graphics) {
         if (isOpen()) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+            float partialTick = graphics.partialTicks();
+
             if (shouldCaptureClick() || (graphics.containsPointInScissor(mouseX, mouseY) && areCoordinatesInBounds(mouseX, mouseY))) {
                 graphics.requestCursor(CursorType.DEFAULT);
             }

@@ -15,6 +15,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetTooltipHolder;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.input.KeyEvent;
@@ -83,7 +84,7 @@ final class FZPopoverMenuEntryImpl implements FZPopoverMenuItem.Entry {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (applyCursorWhenActive && context.isActive() && context.isHovered()) {
             graphics.requestCursor(CursorTypes.POINTING_HAND);
         }
@@ -97,7 +98,7 @@ final class FZPopoverMenuEntryImpl implements FZPopoverMenuItem.Entry {
         WidgetRenderables background = backgroundSupplier.get();
         if (background != null) {
             background.get(context.isActive(), context.isFocusedOrHovered())
-                    .extractRenderState(graphics, left, top, width, height, mouseX, mouseY, partialTick);
+                    .extractRenderState(graphics, left, top, width, height);
         }
 
         int x = left;
@@ -111,7 +112,7 @@ final class FZPopoverMenuEntryImpl implements FZPopoverMenuItem.Entry {
 
             icon.elements()
                     .get(context.isActive(), context.isFocusedOrHovered())
-                    .extractRenderState(graphics, x, iconY, iconWidth, iconHeight, mouseX, mouseY, partialTick);
+                    .extractRenderState(graphics, x, iconY, iconWidth, iconHeight);
             x += iconWidth + icon.margin().right();
         }
 
@@ -138,7 +139,7 @@ final class FZPopoverMenuEntryImpl implements FZPopoverMenuItem.Entry {
         }
 
         if (context.isHovered()) {
-            tooltipHolder.refreshTooltipForNextRenderPass(graphics, mouseX, mouseY, true, false, bounds);
+            tooltipHolder.refreshTooltipForNextRenderPass(graphics, graphics.mouseX(), graphics.mouseY(), true, false, bounds);
         }
     }
 
@@ -245,13 +246,13 @@ final class FZPopoverMenuEntryImpl implements FZPopoverMenuItem.Entry {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
             ScreenRectangle bounds = context.getRectangle();
-            rectangle.extractRenderState(graphics, bounds.left(), bounds.top(), bounds.width(), bounds.height(), mouseX, mouseY, partialTick);
+            rectangle.extractRenderState(graphics, bounds.left(), bounds.top(), bounds.width(), bounds.height());
         }
 
         @Override
-        public NarrationPriority narrationPriority() {
+        public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
             return NarrationPriority.NONE;
         }
     }

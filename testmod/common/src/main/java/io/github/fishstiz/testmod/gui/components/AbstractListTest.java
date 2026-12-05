@@ -99,9 +99,9 @@ public class AbstractListTest extends FZAbstractListWidget<AbstractListTest.Entr
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
             for (AbstractWidget child : children) {
-                child.extractRenderState(graphics, mouseX, mouseY, a);
+                child.extractRenderState(graphics);
             }
         }
 

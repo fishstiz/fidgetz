@@ -36,13 +36,13 @@ public final class FZText extends StringWidget implements FZComponent, FZContext
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, a);
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        super.extractWidgetRenderState(graphics);
         if (isFocused()) {
             graphics.outline(getX(), getY(), getWidth(), getHeight(), ARGB.white(getAlpha()));
         }
         if (propsState.overlay != null) {
-            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight(), mouseX, mouseY, a);
+            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight());
         }
     }
 

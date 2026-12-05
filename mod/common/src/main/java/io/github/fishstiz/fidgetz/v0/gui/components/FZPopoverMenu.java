@@ -392,7 +392,7 @@ public class FZPopoverMenu extends FZDialog {
         }
         super.extractDialogRenderState(graphics, mouseX, mouseY, partialTick);
         if (child != null) {
-            child.menu.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            child.menu.extractRenderState(graphics);
         }
     }
 
@@ -494,8 +494,8 @@ public class FZPopoverMenu extends FZDialog {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-            entry.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+            entry.extractRenderState(graphics);
             boolean hovered = isHovered();
             if (hovered && !lastHovered) {
                 updateChild();

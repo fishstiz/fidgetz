@@ -252,15 +252,15 @@ public final class FZScrollableLayout extends ComposedLayout {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
             graphics.enableScissor(getX(), getY(), getRight(), getBottom());
 
             for (Renderable renderable : renderables) {
-                renderable.extractRenderState(graphics, mouseX, mouseY, a);
+                renderable.extractRenderState(graphics);
             }
 
             graphics.disableScissor();
-            extractScrollbar(graphics, mouseX, mouseY);
+            extractScrollbar(graphics);
         }
 
 

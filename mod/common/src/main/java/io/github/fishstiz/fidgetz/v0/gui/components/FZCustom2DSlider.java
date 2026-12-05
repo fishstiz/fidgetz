@@ -8,6 +8,7 @@ import io.github.fishstiz.fidgetz.v0.gui.state.FZRef;
 import io.github.fishstiz.fidgetz.v0.utils.FunctionUtils;
 import io.github.fishstiz.fidgetz.v0.utils.NavigationUtils;
 import io.github.fishstiz.fidgetz.v0.utils.ScreenRectangleUtils;
+import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -197,11 +198,18 @@ public final class FZCustom2DSlider extends AbstractWidget implements FZComponen
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        boolean cursorHovered = cursorBounds.containsPoint(mouseX, mouseY) && graphics.containsPointInScissor(mouseX, mouseY);
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+
+        InputType lastInputType = Minecraft.getInstance().getLastInputType();
+        boolean cursorHovered = cursorBounds.containsPoint(mouseX, mouseY)
+                                && graphics.containsPointInScissor(mouseX, mouseY)
+                                && lastInputType.isMouse();
         this.isHovered |= cursorHovered;
 
-        this.background.get(isActive(), isFocused() && !this.canChangeValue).extractRenderState(
+        this.background.get(isActive(), isFocused() && !this.canChangeValue && lastInputType.isKeyboard()).extractRenderState(
                 graphics,
                 getX(),
                 getY(),
@@ -216,7 +224,7 @@ public final class FZCustom2DSlider extends AbstractWidget implements FZComponen
             graphics.requestCursor(isActive() ? CursorTypes.CROSSHAIR : CursorTypes.NOT_ALLOWED);
         }
 
-        cursor.get(isActive(), isHovered() || this.canChangeValue).extractRenderState(
+        cursor.get(isActive(), isHovered() || (this.canChangeValue && lastInputType.isKeyboard())).extractRenderState(
                 graphics,
                 cursorBounds.left(),
                 cursorBounds.top(),

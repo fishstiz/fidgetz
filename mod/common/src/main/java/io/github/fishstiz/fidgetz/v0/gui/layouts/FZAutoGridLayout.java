@@ -185,7 +185,7 @@ public class FZAutoGridLayout extends AbstractLayout implements FZLayout {
     }
 
     public <T extends AbstractWidget> T child(T child, LayoutSettings settings) {
-        children.add(new ChildContainer(child, settings, () -> child.visible));
+        children.add(new ChildContainer(child, settings, child::isVisible));
         return child;
     }
 

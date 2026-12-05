@@ -182,16 +182,16 @@ public class FZLayoutList extends AbstractListWidget implements Layout, FZCompon
         ScreenRectangle bounds = getRectangle();
         for (Renderable renderable : renderables) {
             if (!(renderable instanceof LayoutElement element) || element.getRectangle().overlaps(bounds)) {
-                renderable.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                renderable.extractRenderState(graphics);
             }
         }
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        super.extractWidgetRenderState(graphics);
         if (propsState.overlay != null) {
-            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight(), mouseX, mouseY, partialTick);
+            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight());
         }
     }
 

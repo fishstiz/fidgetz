@@ -72,9 +72,9 @@ public abstract class ScreenMixin extends AbstractContainerEventHandler implemen
     }
 
     @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At("TAIL"))
-    private void renderModal(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void renderModal(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (fidgetz$modal != null) {
-            fidgetz$modal.extractRenderState(graphics, mouseX, mouseY, a);
+            fidgetz$modal.extractRenderState(graphics);
         }
     }
 

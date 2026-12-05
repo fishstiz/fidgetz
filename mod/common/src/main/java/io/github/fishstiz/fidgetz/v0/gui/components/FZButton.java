@@ -22,24 +22,21 @@ public final class FZButton extends FZButtonBase {
     FZButton() {
     }
 
-    private void extractSprite(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    private void extractSprite(GuiGraphicsExtractor graphics) {
         if (sprites != null) {
-            sprites.get(isActive(), isHoveredOrFocused()).extractRenderState(
+            sprites.get(isActive(), isHighlighted()).extractRenderState(
                     graphics,
                     getX(),
                     getY(),
                     getWidth(),
-                    getHeight(),
-                    mouseX,
-                    mouseY,
-                    partialTick
+                    getHeight()
             );
         }
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        extractSprite(graphics, mouseX, mouseY, partialTick);
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        extractSprite(graphics);
 
         int margin = centeredMessage ? TEXT_MARGIN : DEFAULT_SPACING;
         int spacing = DEFAULT_SPACING;
@@ -55,8 +52,8 @@ public final class FZButton extends FZButtonBase {
             int iconTop = (top + height / 2 - leftIcon.height() / 2) + leftIcon.margin().top() - leftIcon.margin().bottom();
 
             leftIcon.elements()
-                    .get(isActive(), isHoveredOrFocused())
-                    .extractRenderState(graphics, left, iconTop, leftIcon.width(), leftIcon.height(), mouseX, mouseY, partialTick);
+                    .get(isActive(), isHighlighted())
+                    .extractRenderState(graphics, left, iconTop, leftIcon.width(), leftIcon.height());
 
             left += leftIcon.width() + leftIcon.margin().right() + spacing / 2;
         }
@@ -67,8 +64,8 @@ public final class FZButton extends FZButtonBase {
             int iconTop = (top + height / 2 - rightIcon.height() / 2) + rightIcon.margin().top() - rightIcon.margin().bottom();
 
             rightIcon.elements()
-                    .get(isActive(), isHoveredOrFocused())
-                    .extractRenderState(graphics, right, iconTop, rightIcon.width(), rightIcon.height(), mouseX, mouseY, partialTick);
+                    .get(isActive(), isHighlighted())
+                    .extractRenderState(graphics, right, iconTop, rightIcon.width(), rightIcon.height());
 
             right -= spacing / 2 + rightIcon.margin().left();
         }
@@ -81,7 +78,7 @@ public final class FZButton extends FZButtonBase {
             GuiGraphicsUtils.scrollingText(textRenderer, getMessage(), left, top, right, bottom);
         }
 
-        extractOverlay(graphics, mouseX, mouseY, partialTick);
+        extractOverlay(graphics);
     }
 
     void applyProps(Props props) {

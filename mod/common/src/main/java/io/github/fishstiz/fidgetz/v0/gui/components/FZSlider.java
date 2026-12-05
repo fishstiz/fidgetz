@@ -45,10 +45,10 @@ public class FZSlider extends AbstractSliderButton implements FZComponent, FZCon
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        super.extractWidgetRenderState(graphics);
         if (propsState.overlay != null) {
-            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight(), mouseX, mouseY, partialTick);
+            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight());
         }
     }
 

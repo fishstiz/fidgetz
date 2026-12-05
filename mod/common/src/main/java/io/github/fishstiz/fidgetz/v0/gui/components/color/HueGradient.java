@@ -13,10 +13,10 @@ public record HueGradient() implements RenderableRectangle {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int left, int top, int width, int height, int mouseX, int mouseY, float partialTick) {
-        extractRenderState(graphics, left, top, width, height);
+        extractHueRenderState(graphics, left, top, width, height);
     }
 
-    public static void extractRenderState(GuiGraphicsExtractor graphics, int left, int top, int width, int height) {
+    public static void extractHueRenderState(GuiGraphicsExtractor graphics, int left, int top, int width, int height) {
         ScreenRectangle bounds = new ScreenRectangle(left, top, width, height);
 
         GuiGraphicsUtils.addGuiElement(graphics, SimpleGuiRenderState.from(graphics, bounds, (state, vertexConsumer) -> {

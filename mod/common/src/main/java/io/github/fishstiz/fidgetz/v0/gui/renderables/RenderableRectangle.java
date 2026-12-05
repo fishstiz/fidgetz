@@ -3,6 +3,7 @@ package io.github.fishstiz.fidgetz.v0.gui.renderables;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
+import org.jetbrains.annotations.ApiStatus;
 import org.joml.Matrix3x2fStack;
 
 import java.util.function.Consumer;
@@ -11,6 +12,11 @@ import java.util.function.Supplier;
 @FunctionalInterface
 public interface RenderableRectangle {
     void extractRenderState(GuiGraphicsExtractor graphics, int left, int top, int width, int height, int mouseX, int mouseY, float partialTick);
+
+    @ApiStatus.NonExtendable // used only for convenience as of 26.4. may not be called
+    default void extractRenderState(GuiGraphicsExtractor graphics, int left, int top, int width, int height) {
+        extractRenderState(graphics, left, top, width, height, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
+    }
 
     default RenderableRectangle shrink(int inset) {
         return (graphics, left, top, width, height, mouseX, mouseY, partialTick) ->
@@ -59,14 +65,14 @@ public interface RenderableRectangle {
         int top = bounds.top();
         int width = bounds.width();
         int height = bounds.height();
-        return (graphics, mouseX, mouseY, partialTick) ->
-                extractRenderState(graphics, left, top, width, height, mouseX, mouseY, partialTick);
+        return (graphics) ->
+                extractRenderState(graphics, left, top, width, height, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
     }
 
     default Renderable toRenderable(Supplier<ScreenRectangle> boundsSupplier) {
-        return (graphics, mouseX, mouseY, partialTick) -> {
+        return (graphics) -> {
             ScreenRectangle bounds = boundsSupplier.get();
-            extractRenderState(graphics, bounds.left(), bounds.top(), bounds.width(), bounds.height(), mouseX, mouseY, partialTick);
+            extractRenderState(graphics, bounds.left(), bounds.top(), bounds.width(), bounds.height(), graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
         };
     }
 

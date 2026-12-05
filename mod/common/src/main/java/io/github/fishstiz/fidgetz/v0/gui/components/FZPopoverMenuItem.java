@@ -13,6 +13,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.Component;
@@ -213,13 +214,9 @@ public sealed interface FZPopoverMenuItem {
         }
 
         @Override
-        default NarratableEntry.NarrationPriority narrationPriority() {
+        default NarratableEntry.NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
             if (isActive()) {
-                if (isFocused()) {
-                    return NarratableEntry.NarrationPriority.FOCUSED;
-                } else if (context().isHovered()) {
-                    return NarratableEntry.NarrationPriority.HOVERED;
-                }
+                return NarrationPriority.of(isFocused(), context().isHovered(), narrationTrigger);
             }
             return NarratableEntry.NarrationPriority.NONE;
         }

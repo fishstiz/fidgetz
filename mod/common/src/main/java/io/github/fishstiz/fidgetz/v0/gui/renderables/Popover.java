@@ -13,8 +13,8 @@ record Popover(Renderable renderable, int fidgetz$popoverOrder) implements Rende
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        renderable.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        renderable.extractRenderState(graphics);
     }
 
     @Override

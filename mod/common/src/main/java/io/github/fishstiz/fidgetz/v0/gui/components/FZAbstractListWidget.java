@@ -13,6 +13,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -150,7 +151,7 @@ public abstract class FZAbstractListWidget<E extends FZAbstractListWidget.Entry>
                 } else if (getHovered() == entry) {
                     setHovered(null);
                 }
-                entry.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                entry.extractRenderState(graphics);
             }
         }
 
@@ -430,13 +431,8 @@ public abstract class FZAbstractListWidget<E extends FZAbstractListWidget.Entry>
         }
 
         @Override
-        public NarrationPriority narrationPriority() {
-            if (isFocused()) {
-                return NarrationPriority.FOCUSED;
-            } else if (isHovered()) {
-                return NarrationPriority.HOVERED;
-            }
-            return NarrationPriority.NONE;
+        public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
+            return NarrationPriority.of(isFocused(), isHovered(), narrationTrigger);
         }
 
         @Override

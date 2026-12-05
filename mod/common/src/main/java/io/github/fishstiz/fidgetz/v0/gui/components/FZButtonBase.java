@@ -63,14 +63,14 @@ public class FZButtonBase extends Button.Plain implements FZComponent, FZContext
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractContents(graphics, mouseX, mouseY, a);
-        extractOverlay(graphics, mouseX, mouseY, a);
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
+        extractOverlay(graphics);
     }
 
-    protected void extractOverlay(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractOverlay(GuiGraphicsExtractor graphics) {
         if (propsState.overlay != null) {
-            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight(), mouseX, mouseY, a);
+            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight());
         }
     }
 

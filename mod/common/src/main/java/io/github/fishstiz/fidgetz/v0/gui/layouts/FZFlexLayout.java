@@ -925,7 +925,7 @@ public final class FZFlexLayout extends AbstractLayout implements FZLayout {
         }
 
         FlexChildContainer(AbstractWidget child, Settings flexSettings) {
-            this(child, flexSettings, () -> child.visible, child::setSize);
+            this(child, flexSettings, child::isVisible, child::setSize);
         }
 
         @Override

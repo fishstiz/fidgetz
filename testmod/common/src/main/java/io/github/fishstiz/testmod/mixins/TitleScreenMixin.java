@@ -50,23 +50,13 @@ public abstract class TitleScreenMixin extends Screen implements FZDialogContain
     }
 
     @Inject(method = "extractRenderState", at = @At("HEAD"))
-    private void beforeExtractRenderState(
-            CallbackInfo ci,
-            @Local(argsOnly = true, ordinal = 0) int mouseX,
-            @Local(argsOnly = true, ordinal = 1) int mouseY
-    ) {
-        fidgetz$updateHovered(mouseX, mouseY);
+    private void beforeExtractRenderState(CallbackInfo ci, @Local(argsOnly = true) GuiGraphicsExtractor graphics) {
+        fidgetz$updateHovered(graphics.mouseX(), graphics.mouseY());
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void afterExtractRenderState(
-            CallbackInfo ci,
-            @Local(argsOnly = true) GuiGraphicsExtractor graphics,
-            @Local(argsOnly = true, ordinal = 0) int mouseX,
-            @Local(argsOnly = true, ordinal = 1) int mouseY,
-            @Local(argsOnly = true) float a
-    ) {
-        fidgetz$contextMenu.extractRenderState(graphics, mouseX, mouseY, a);
+    private void afterExtractRenderState(CallbackInfo ci, @Local(argsOnly = true) GuiGraphicsExtractor graphics) {
+        fidgetz$contextMenu.extractRenderState(graphics);
     }
 
     @WrapOperation(method = "mouseClicked", at = @At(

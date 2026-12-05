@@ -47,7 +47,7 @@ public class GuiComponentPropsState {
             }
         });
         GuiComponentPropsBase.ifNonDefault(props.active(), a -> widget.active = a.toBoolean(true));
-        GuiComponentPropsBase.ifNonDefault(props.visible(), a -> widget.visible = a.toBoolean(true));
+        GuiComponentPropsBase.ifNonDefault(props.visible(), a -> widget.setVisible(a.toBoolean(true)));
         props.tooltip().ifDefined(widget::setTooltip);
         props.message().ifPresent(widget::setMessage);
         props.tabOrderGroup().ifPresent(widget::setTabOrderGroup);

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import io.github.fishstiz.fidgetz.v0.gui.components.*;
 import io.github.fishstiz.fidgetz.v0.gui.components.events.FZHoverableContainer;
 import io.github.fishstiz.fidgetz.v0.gui.components.events.FZHoverableElement;
+import io.github.fishstiz.fidgetz.v0.utils.GuiHooks;
 import io.github.fishstiz.fidgetz.v0.utils.ScreenRectangleUtils;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -49,10 +50,9 @@ public abstract class FZScreen extends Screen implements FZDialogContainer, FZHo
         return super.addWidget(widget);
     }
 
-    @Override
     protected <T extends Renderable> T addRenderableOnly(T renderable) {
         updateHovered(renderable);
-        return super.addRenderableOnly(renderable);
+        return GuiHooks.addRenderableOnly(this, renderable);
     }
 
     @Override
@@ -123,11 +123,11 @@ public abstract class FZScreen extends Screen implements FZDialogContainer, FZHo
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (shouldUpdateHovered()) {
-            fidgetz$updateHovered(mouseX, mouseY);
+            fidgetz$updateHovered(graphics.mouseX(), graphics.mouseY());
         }
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     @Override

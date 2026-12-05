@@ -31,9 +31,6 @@ abstract class ScreenMixin implements WidgetOperator {
     private List<GuiEventListener> children;
 
     @Shadow
-    protected abstract <T extends Renderable> T addRenderableOnly(T renderable);
-
-    @Shadow
     protected abstract <T extends GuiEventListener & Renderable & NarratableEntry> T addRenderableWidget(T widget);
 
     @Shadow
@@ -62,7 +59,8 @@ abstract class ScreenMixin implements WidgetOperator {
 
     @Override
     public <T extends Renderable> T fidgetz$addRenderableOnly(T renderable) {
-        return addRenderableOnly(renderable);
+        renderables.add(renderable);
+        return renderable;
     }
 
     @Override

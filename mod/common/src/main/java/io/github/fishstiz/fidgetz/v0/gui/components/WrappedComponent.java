@@ -10,6 +10,7 @@ import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.navigation.ScreenDirection;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -91,8 +92,8 @@ public class WrappedComponent extends AbstractWidget implements ContainerEventHa
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        widget.extractRenderState(graphics, mouseX, mouseY, a);
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        widget.extractRenderState(graphics);
     }
 
     @Override
@@ -207,8 +208,8 @@ public class WrappedComponent extends AbstractWidget implements ContainerEventHa
     }
 
     @Override
-    public boolean isHoveredOrFocused() {
-        return widget.isHoveredOrFocused();
+    public boolean isHighlighted() {
+        return widget.isHighlighted();
     }
 
     @Override
@@ -223,8 +224,8 @@ public class WrappedComponent extends AbstractWidget implements ContainerEventHa
     }
 
     @Override
-    public NarrationPriority narrationPriority() {
-        return widget.narrationPriority();
+    public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
+        return widget.narrationPriority(narrationTrigger);
     }
 
     @Override
@@ -277,8 +278,19 @@ public class WrappedComponent extends AbstractWidget implements ContainerEventHa
     }
 
     @Override
+    public void setVisible(boolean visible) {
+        super.setVisible(visible);
+        widget.setVisible(visible);
+    }
+
+    @Override
+    public boolean isVisible() {
+        return widget.isVisible();
+    }
+
+    @Override
     public boolean fidgetz$isVisible() {
-        return widget.visible;
+        return widget.isVisible();
     }
 
     @Override

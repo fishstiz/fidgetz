@@ -7,6 +7,8 @@ import io.github.fishstiz.fidgetz.v0.gui.state.FZKeyed;
 import io.github.fishstiz.fidgetz.v0.gui.state.FZRef;
 import io.github.fishstiz.fidgetz.v0.utils.FunctionUtils;
 import io.github.fishstiz.fidgetz.v0.utils.ScreenRectangleUtils;
+import net.minecraft.client.InputType;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -71,8 +73,16 @@ public class FZCustomSlider extends AbstractSliderButton implements FZComponent,
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        boolean thumbHovered = thumbBounds.containsPoint(mouseX, mouseY) && graphics.containsPointInScissor(mouseX, mouseY);
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+
+        InputType lastInputType = Minecraft.getInstance().getLastInputType();
+
+        boolean thumbHovered = thumbBounds.containsPoint(mouseX, mouseY)
+                               && graphics.containsPointInScissor(mouseX, mouseY)
+                               && lastInputType.isMouse();
 
         this.isHovered |= thumbHovered;
 
@@ -80,7 +90,7 @@ public class FZCustomSlider extends AbstractSliderButton implements FZComponent,
             handleCursor(graphics);
         }
 
-        background.get(isActive(), isFocused() && !this.canChangeValue).extractRenderState(
+        background.get(isActive(), isFocused() && !this.canChangeValue && lastInputType.isKeyboard()).extractRenderState(
                 graphics,
                 getX(),
                 getY(),
@@ -91,7 +101,7 @@ public class FZCustomSlider extends AbstractSliderButton implements FZComponent,
                 partialTick
         );
 
-        thumb.get(isActive(), isHovered() || this.canChangeValue).extractRenderState(
+        thumb.get(isActive(), isHovered() || (this.canChangeValue && lastInputType.isKeyboard())).extractRenderState(
                 graphics,
                 thumbBounds.left(),
                 thumbBounds.top(),

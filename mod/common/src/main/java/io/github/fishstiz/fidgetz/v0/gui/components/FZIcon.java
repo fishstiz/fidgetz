@@ -27,11 +27,11 @@ public final class FZIcon extends AbstractWidget implements FZComponent, FZConte
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        icon.get(isActive(), isHoveredOrFocused()).extractRenderState(graphics, getX(), getY(), getWidth(), getHeight(), mouseX, mouseY, partialTick);
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        icon.get(isActive(), isHighlighted()).extractRenderState(graphics, getX(), getY(), getWidth(), getHeight());
 
         if (propsState.overlay != null) {
-            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight(), mouseX, mouseY, partialTick);
+            propsState.overlay.extractRenderState(graphics, getX(), getY(), getWidth(), getHeight());
         }
     }
 

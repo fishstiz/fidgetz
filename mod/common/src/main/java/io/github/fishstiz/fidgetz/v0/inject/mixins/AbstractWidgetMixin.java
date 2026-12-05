@@ -2,7 +2,6 @@ package io.github.fishstiz.fidgetz.v0.inject.mixins;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import io.github.fishstiz.fidgetz.v0.gui.components.FZContextMenu;
-import io.github.fishstiz.fidgetz.v0.gui.components.FZPopoverMenuItem;
 import io.github.fishstiz.fidgetz.v0.gui.components.events.FZHoverableContainer;
 import io.github.fishstiz.fidgetz.v0.gui.components.events.FZHoverableElement;
 import io.github.fishstiz.fidgetz.v0.inject.interfaces.ContextMenuSourceConsumer;
@@ -28,10 +27,10 @@ abstract class AbstractWidgetMixin implements GuiEventListener, FZHoverableConta
     protected abstract boolean areCoordinatesInRectangle(double x, double y);
 
     @Shadow
-    public boolean visible;
+    public abstract boolean isHovered();
 
     @Shadow
-    public abstract boolean isHovered();
+    public abstract boolean isVisible();
 
     @Unique
     private TriState fidgetz$hovered = TriState.DEFAULT;
@@ -46,7 +45,7 @@ abstract class AbstractWidgetMixin implements GuiEventListener, FZHoverableConta
 
     @Override
     public boolean fidgetz$isVisible() {
-        return visible;
+        return isVisible();
     }
 
     @Override
